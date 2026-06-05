@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块 7：AI 商业化与战略 · AI 产品经理转型学习站</title>
+  <meta name="description" content="结合案例学习 AI 产品商业化、成本结构、定价模式、产品壁垒、竞品分析和战略判断。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a class="active" href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板工具</a>
+        <a href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Module 7</span>
+      <h1>AI 商业化与战略：用案例理解价值、成本和壁垒</h1>
+      <p>AI 产品不能只看“能力很酷”。商业化要回答：谁付费、为什么付费、成本是否撑得住、规模化后壁垒在哪里、竞品为什么难以复制。</p>
+    </section>
+
+    <div class="module-layout">
+      <aside class="side-toc">
+        <a href="module-00.html">0. 转型定位</a>
+        <a href="module-01.html">1. AI 基础认知</a>
+        <a href="module-02.html">2. AI 产品范式</a>
+        <a href="module-03.html">3. Prompt 与 AI UX</a>
+        <a href="module-04.html">4. AI 技术架构</a>
+        <a href="module-05.html">5. AI PRD</a>
+        <a href="module-06.html">6. 评测与安全</a>
+        <a href="module-07.html">7. 商业化与战略</a>
+        <a href="module-08.html">8. 作品集</a>
+      </aside>
+
+      <div>
+        <section class="module-section">
+          <h2>1. AI 产品商业化的基本公式</h2>
+          <p>AI 产品的商业价值可以先用一个简化公式理解：</p>
+          <div class="deep-dive">
+            <h3>用户愿意付费 = 明确价值 - 使用成本 - 信任成本 - 切换成本</h3>
+            <ul>
+              <li><strong>明确价值：</strong>节省时间、提升收入、降低风险、改善质量。</li>
+              <li><strong>使用成本：</strong>学习成本、操作成本、等待时间、结果修改成本。</li>
+              <li><strong>信任成本：</strong>用户需要花多少精力验证 AI 输出。</li>
+              <li><strong>切换成本：</strong>是否要改变原流程、迁移数据、培训团队。</li>
+            </ul>
+          </div>
+          <div class="callout"><strong>重点：</strong>很多 AI 产品失败不是因为模型不够强，而是节省的时间被验证成本和流程切换成本吃掉了。</div>
+        </section>
+
+        <section class="module-section">
+          <h2>2. 案例一：AI 客服助手</h2>
+          <div class="case-study">
+            <div class="case-hero">
+              <div>
+                <h2>场景</h2>
+                <p>客服团队每天处理大量重复咨询，人工回复慢，新人培训成本高，质检覆盖率低。</p>
+              </div>
+              <span class="badge output">典型 B 端</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>商业问题</th>
+                    <th>AI 产品设计</th>
+                    <th>商业化启发</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>谁付费？</td>
+                    <td>客服中心、售后团队、电商运营团队。</td>
+                    <td>购买者关心降本增效，不只关心回答是否聪明。</td>
+                  </tr>
+                  <tr>
+                    <td>价值如何量化？</td>
+                    <td>平均响应时间下降、人工处理量下降、一次解决率提升、质检覆盖率提升。</td>
+                    <td>最好绑定已有客服指标，降低销售解释成本。</td>
+                  </tr>
+                  <tr>
+                    <td>成本在哪里？</td>
+                    <td>模型调用、知识库维护、人工审核、系统集成。</td>
+                    <td>如果每次对话都调用大模型，毛利可能被吃掉。</td>
+                  </tr>
+                  <tr>
+                    <td>壁垒在哪里？</td>
+                    <td>行业知识库、历史工单、质检规则、流程集成。</td>
+                    <td>单纯聊天能力不是壁垒，业务闭环才是壁垒。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>产品经理要学到：</strong>AI 客服不要一开始就追求完全替代人工。更稳的路径是“回复建议 + 知识引用 + 高风险转人工 + 质检分析”。</p>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>3. 案例二：AI 销售助手</h2>
+          <div class="case-study">
+            <div class="case-hero">
+              <div>
+                <h2>场景</h2>
+                <p>销售需要整理客户信息、写跟进记录、生成拜访摘要、判断线索优先级，但 CRM 填写负担重。</p>
+              </div>
+              <span class="badge output">SaaS 增值</span>
+            </div>
+            <div class="step-grid">
+              <div class="step"><strong>产品切入</strong>先做会议纪要、客户摘要、下一步建议，而不是直接让 AI 预测成交。</div>
+              <div class="step"><strong>价值指标</strong>CRM 填写率、销售跟进及时率、线索转化率、经理查看效率。</div>
+              <div class="step"><strong>商业模式</strong>可做成高级版功能，按席位收费，也可按团队规模打包。</div>
+              <div class="step"><strong>风险控制</strong>AI 不应擅自承诺价格、合同条款或客户政策。</div>
+              <div class="step"><strong>壁垒</strong>客户数据、销售流程、行业话术、CRM 集成深度。</div>
+            </div>
+            <p><strong>产品经理要学到：</strong>AI 销售助手的价值往往不是“替销售卖货”，而是让销售少做记录、多做判断，让管理者更快掌握 pipeline 风险。</p>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>4. 案例三：企业知识库助手</h2>
+          <div class="case-study">
+            <div class="case-hero">
+              <div>
+                <h2>场景</h2>
+                <p>企业内部文档散落在多个系统，新员工找不到答案，老员工重复答疑，政策更新后容易误用旧版本。</p>
+              </div>
+              <span class="badge output">RAG 核心场景</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>阶段</th>
+                    <th>产品策略</th>
+                    <th>商业化含义</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>MVP</td>
+                    <td>先接入少量高质量文档，支持问答和引用。</td>
+                    <td>快速证明节省搜索和答疑时间。</td>
+                  </tr>
+                  <tr>
+                    <td>增强</td>
+                    <td>增加权限过滤、版本管理、反馈纠错、知识负责人。</td>
+                    <td>从工具变成企业知识治理系统。</td>
+                  </tr>
+                  <tr>
+                    <td>规模化</td>
+                    <td>接入多个系统，按部门、角色、业务线个性化回答。</td>
+                    <td>可以按企业席位、知识库数量或调用量收费。</td>
+                  </tr>
+                  <tr>
+                    <td>壁垒</td>
+                    <td>知识治理流程、权限体系、反馈数据、业务集成。</td>
+                    <td>壁垒来自组织工作流，而不是单个模型。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>产品经理要学到：</strong>企业知识库助手的商业化难点不是“能不能回答”，而是“谁维护知识、谁为答案负责、如何证明节省了组织成本”。</p>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>5. 案例四：AI 内容生产工具</h2>
+          <div class="case-study">
+            <div class="case-hero">
+              <div>
+                <h2>场景</h2>
+                <p>运营、市场、商家、创作者需要批量生成文案、图片、脚本、标题、商品描述，但质量和风格不稳定。</p>
+              </div>
+              <span class="badge output">C/B 两端均可</span>
+            </div>
+            <div class="decision-list">
+              <div class="decision-item"><strong>价值：</strong>提高产出速度，降低创意门槛，帮助小团队完成原本需要多人协作的内容工作。</div>
+              <div class="decision-item"><strong>风险：</strong>同质化、版权、品牌调性不一致、事实错误。</div>
+              <div class="decision-item"><strong>产品策略：</strong>不要只做空白生成框，要提供品牌语气、素材库、模板、审核和发布工作流。</div>
+              <div class="decision-item"><strong>定价：</strong>个人可按订阅或点数；企业可按席位、品牌库、团队协作和审核功能收费。</div>
+              <div class="decision-item"><strong>壁垒：</strong>品牌资产、行业模板、分发渠道、团队协作和效果数据。</div>
+            </div>
+            <p><strong>产品经理要学到：</strong>内容生成产品的竞争力不只是生成能力，而是让用户从“想法”走到“可发布资产”的完整工作流。</p>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>6. AI 产品成本结构</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>成本项</th>
+                  <th>说明</th>
+                  <th>控制方法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>模型推理成本</td>
+                  <td>按输入输出、调用量、模型等级增长。</td>
+                  <td>分级模型、缓存、限制长度、异步处理。</td>
+                </tr>
+                <tr>
+                  <td>数据与知识库成本</td>
+                  <td>文档治理、向量索引、存储、更新。</td>
+                  <td>优先高价值知识，建立知识负责人机制。</td>
+                </tr>
+                <tr>
+                  <td>人工审核成本</td>
+                  <td>高风险输出需要人工复核。</td>
+                  <td>风险分级，只审核高风险或低置信结果。</td>
+                </tr>
+                <tr>
+                  <td>集成成本</td>
+                  <td>接入 CRM、客服、文档、权限、数据系统。</td>
+                  <td>从最小闭环开始，逐步增加集成。</td>
+                </tr>
+                <tr>
+                  <td>运维与安全成本</td>
+                  <td>监控、日志、安全、合规、模型变更。</td>
+                  <td>建立版本管理、评测、回滚和告警。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>7. 竞品分析框架</h2>
+          <p>AI 产品竞品分析不能只看界面，要看能力、数据、工作流、成本和安全。</p>
+          <div class="artifact-list">
+            <div><strong>目标用户</strong><br>服务谁，付费决策者是谁，使用者是谁。</div>
+            <div><strong>核心场景</strong><br>解决什么任务，是否高频刚需。</div>
+            <div><strong>AI 能力</strong><br>Prompt、RAG、Agent、多模态、工具调用。</div>
+            <div><strong>体验设计</strong><br>引用、追问、反馈、人审、失败处理。</div>
+            <div><strong>商业模式</strong><br>免费、订阅、按量、席位、企业定制。</div>
+            <div><strong>壁垒判断</strong><br>数据、工作流、生态、品牌、分发、合规。</div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>7 天学习任务</h2>
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" data-task="day-64"><span><strong>Day 64：</strong>拆解一个 AI 产品的成本结构。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-65"><span><strong>Day 65：</strong>比较订阅、按量、按席位、按结果四种定价方式。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-66"><span><strong>Day 66：</strong>分析一个 AI 产品的壁垒来自哪里。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-67"><span><strong>Day 67：</strong>选择本页一个案例，写商业化拆解。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-68"><span><strong>Day 68：</strong>制作 AI 产品竞品分析模板。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-69"><span><strong>Day 69：</strong>完成 3 款 AI 产品横向对比。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-70"><span><strong>Day 70：</strong>完成商业化一页纸。</span></label>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>本模块应进入作品集的内容</h2>
+          <div class="artifact-list">
+            <div><strong>商业化一页纸</strong><br>目标用户、价值指标、成本结构、定价建议。</div>
+            <div><strong>竞品对比表</strong><br>展示你能从产品、技术、商业三层分析竞品。</div>
+            <div><strong>壁垒分析</strong><br>说明你的方案为什么不只是套模型。</div>
+            <div><strong>ROI 假设</strong><br>用节省时间、提升转化或降低风险解释价值。</div>
+          </div>
+          <div class="note-box">
+            <label for="note-m7"><strong>我的商业化记录</strong></label>
+            <textarea id="note-m7" data-note="module-07" placeholder="记录案例分析、成本结构、定价和壁垒判断。"></textarea>
+          </div>
+          <p><a class="button secondary" href="module-06.html">上一模块</a> <a class="button" href="module-08.html">进入下一模块</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><p>模块 7 的目标是让你能把 AI 产品讲成一门生意，而不只是一个功能。</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

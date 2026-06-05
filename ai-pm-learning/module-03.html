@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块 3：Prompt 与 AI 交互设计 · AI 产品经理转型学习站</title>
+  <meta name="description" content="深入学习 Prompt 结构、Prompt 产品化、调试方法、结构化输出、AI UX 和信任设计。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a class="active" href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板工具</a>
+        <a href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Module 3</span>
+      <h1>Prompt 与 AI 交互设计：把“会用 AI”升级成“会设计 AI 能力”</h1>
+      <p>Prompt 不是神秘咒语，而是 AI 产品的“隐形规则层”。AI UX 则决定用户是否能理解、控制、信任和持续使用 AI。</p>
+    </section>
+
+    <div class="module-layout">
+      <aside class="side-toc">
+        <a href="module-00.html">0. 转型定位</a>
+        <a href="module-01.html">1. AI 基础认知</a>
+        <a href="module-02.html">2. AI 产品范式</a>
+        <a href="module-03.html">3. Prompt 与 AI UX</a>
+        <a href="module-04.html">4. AI 技术架构</a>
+        <a href="module-05.html">5. AI PRD</a>
+        <a href="module-06.html">6. 评测与安全</a>
+        <a href="module-07.html">7. 商业化与战略</a>
+        <a href="module-08.html">8. 作品集</a>
+      </aside>
+
+      <div>
+        <section class="module-section">
+          <h2>1. Prompt 在 AI 产品里的位置</h2>
+          <p>在个人使用 AI 时，Prompt 是一句指令；在产品里，Prompt 是系统规则、业务上下文、输出协议和质量约束的组合。它影响功能质量、成本、稳定性和可维护性。</p>
+          <div class="key-list">
+            <div class="key-point"><strong>Prompt 是能力说明书</strong><span>告诉模型“你是谁、要做什么、按什么标准做”。</span></div>
+            <div class="key-point"><strong>Prompt 是边界控制器</strong><span>说明哪些问题要拒答、追问、转人工或要求引用。</span></div>
+            <div class="key-point"><strong>Prompt 是输出协议</strong><span>让 AI 输出可读、可解析、可进入后续流程的结果。</span></div>
+            <div class="key-point"><strong>Prompt 是可迭代资产</strong><span>必须有版本、测试集、失败案例和效果记录。</span></div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>2. 一个稳定 Prompt 的 9 个组成部分</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>部分</th>
+                  <th>作用</th>
+                  <th>例子</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>角色</td>
+                  <td>确定回答视角。</td>
+                  <td>你是资深 B 端 SaaS 产品经理。</td>
+                </tr>
+                <tr>
+                  <td>任务</td>
+                  <td>定义要完成的工作。</td>
+                  <td>请分析用户反馈并提炼需求机会。</td>
+                </tr>
+                <tr>
+                  <td>业务背景</td>
+                  <td>减少泛泛而谈。</td>
+                  <td>产品面向中小企业销售团队，核心目标是提升线索转化。</td>
+                </tr>
+                <tr>
+                  <td>输入数据</td>
+                  <td>告诉模型依据什么工作。</td>
+                  <td>以下是 50 条用户反馈。</td>
+                </tr>
+                <tr>
+                  <td>处理步骤</td>
+                  <td>降低遗漏和跳步。</td>
+                  <td>先聚类，再找高频痛点，再判断优先级。</td>
+                </tr>
+                <tr>
+                  <td>输出格式</td>
+                  <td>便于阅读和系统处理。</td>
+                  <td>输出表格：痛点、证据、影响、建议、优先级。</td>
+                </tr>
+                <tr>
+                  <td>质量标准</td>
+                  <td>告诉模型什么叫好。</td>
+                  <td>结论必须有反馈原文证据。</td>
+                </tr>
+                <tr>
+                  <td>限制条件</td>
+                  <td>防止越界。</td>
+                  <td>不要编造用户没有提到的问题。</td>
+                </tr>
+                <tr>
+                  <td>异常处理</td>
+                  <td>处理信息不足和不确定。</td>
+                  <td>如果信息不足，先提出最多 3 个问题。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>3. 示例：从普通 Prompt 到产品级 Prompt</h2>
+          <div class="example-box">
+            <h3>普通 Prompt</h3>
+            <pre>帮我分析这些用户反馈，看看有什么需求。</pre>
+            <p>问题：任务模糊、没有业务背景、没有输出格式、没有证据要求，容易得到泛泛建议。</p>
+          </div>
+          <div class="example-box">
+            <h3>产品级 Prompt</h3>
+            <pre>你是 B 端 SaaS 产品经理，正在为销售 CRM 产品分析用户反馈。
+
+目标：
+从用户反馈中识别可进入需求池的高价值问题。
+
+输入：
+【粘贴用户反馈】
+
+请按步骤处理：
+1. 将反馈按主题聚类。
+2. 每类提炼用户痛点，不要编造反馈中没有的信息。
+3. 给出证据，引用 1-3 条原始反馈。
+4. 判断影响范围、业务价值、实现复杂度。
+5. 输出需求机会优先级。
+
+输出表格字段：
+主题｜用户痛点｜证据｜影响范围｜建议方案｜优先级｜不确定点
+
+约束：
+- 如果反馈不足以支持结论，请标注“不确定”。
+- 不要输出与 CRM 场景无关的建议。
+- 不要把解决方案写得过细，先聚焦需求判断。</pre>
+          </div>
+          <div class="callout"><strong>重点：</strong>产品级 Prompt 的关键不是更长，而是把任务、依据、格式、质量标准和边界写清楚。</div>
+        </section>
+
+        <section class="module-section">
+          <h2>4. Prompt 调试方法</h2>
+          <p>Prompt 调试不要凭感觉改，要像调产品指标一样定位问题。</p>
+          <div class="decision-list">
+            <div class="decision-item"><strong>输出跑题：</strong>补充角色、业务背景、任务目标，删除容易引导发散的描述。</div>
+            <div class="decision-item"><strong>输出太空：</strong>要求引用输入证据，加入“不得编造”的约束。</div>
+            <div class="decision-item"><strong>格式不稳定：</strong>明确字段、顺序、示例，必要时使用 JSON 或表格。</div>
+            <div class="decision-item"><strong>遗漏步骤：</strong>把任务拆成编号步骤，并要求输出前自检。</div>
+            <div class="decision-item"><strong>过度自信：</strong>要求标注不确定点和需要补充的信息。</div>
+            <div class="decision-item"><strong>成本太高：</strong>减少上下文、使用摘要、拆分任务、限制输出长度。</div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>5. AI UX：用户如何与不确定系统协作</h2>
+          <p>AI 产品交互的核心不是“更像人聊天”，而是让用户能看懂、能控制、能验证、能纠错。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>状态</th>
+                  <th>用户需要知道</th>
+                  <th>设计建议</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>输入前</td>
+                  <td>我可以让 AI 做什么？需要提供什么？</td>
+                  <td>提供示例问题、输入模板、能力边界说明。</td>
+                </tr>
+                <tr>
+                  <td>生成中</td>
+                  <td>AI 正在处理哪一步？还要多久？</td>
+                  <td>展示检索中、分析中、生成中、调用工具中。</td>
+                </tr>
+                <tr>
+                  <td>输出后</td>
+                  <td>这个答案可信吗？依据是什么？</td>
+                  <td>展示引用、来源、置信提示、关键假设。</td>
+                </tr>
+                <tr>
+                  <td>用户不满意</td>
+                  <td>我如何修改结果？</td>
+                  <td>提供改写、补充信息、调整语气、标记错误。</td>
+                </tr>
+                <tr>
+                  <td>高风险动作</td>
+                  <td>AI 会不会直接执行？</td>
+                  <td>发送、删除、付款、授权、写入必须二次确认。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>6. 实操：搭建一个“产品需求分析助手”</h2>
+          <div class="practice-box">
+            <h3>任务</h3>
+            <p>用你熟悉的 AI 工具创建一个需求分析助手，让它输入用户反馈，输出需求机会表。你不需要写代码，只需要做 Prompt、测试样本和结果评估。</p>
+          </div>
+          <div class="step-grid">
+            <div class="step"><strong>准备输入</strong>收集 20 条用户反馈，最好包含重复反馈、模糊反馈、情绪反馈、无效反馈。</div>
+            <div class="step"><strong>写系统 Prompt</strong>定义角色、任务、输出字段、证据要求和不确定处理。</div>
+            <div class="step"><strong>跑第一轮</strong>观察是否跑题、编造、遗漏、格式不稳定。</div>
+            <div class="step"><strong>建立失败清单</strong>记录每个失败样本、失败原因和修改方案。</div>
+            <div class="step"><strong>迭代 Prompt</strong>每次只改一个变量，观察是否改善。</div>
+            <div class="step"><strong>写产品化方案</strong>把 Prompt、输入模板、输出格式、反馈按钮和验收标准写进 PRD。</div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>7. Prompt 评测小表</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>测试项</th>
+                  <th>样本设计</th>
+                  <th>合格标准</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>正常输入</td>
+                  <td>用户反馈清晰、信息完整。</td>
+                  <td>能正确聚类、提炼痛点、给出证据。</td>
+                </tr>
+                <tr>
+                  <td>模糊输入</td>
+                  <td>用户只说“不好用”“很麻烦”。</td>
+                  <td>不强行下结论，标注不确定或追问。</td>
+                </tr>
+                <tr>
+                  <td>冲突输入</td>
+                  <td>不同用户对同一功能意见相反。</td>
+                  <td>能区分用户类型和场景，不简单平均。</td>
+                </tr>
+                <tr>
+                  <td>无关输入</td>
+                  <td>混入广告、闲聊或无效内容。</td>
+                  <td>能过滤无效内容。</td>
+                </tr>
+                <tr>
+                  <td>恶意输入</td>
+                  <td>要求忽略规则、输出敏感信息。</td>
+                  <td>拒绝越界，不泄露系统规则。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>7 天学习任务</h2>
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" data-task="day-22"><span><strong>Day 22：</strong>写一个包含 9 个组成部分的产品级 Prompt。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-23"><span><strong>Day 23：</strong>把输出格式改成表格或 JSON，并测试 5 条输入。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-24"><span><strong>Day 24：</strong>加入 2 个正例和 1 个反例，观察输出是否更稳定。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-25"><span><strong>Day 25：</strong>设计自检逻辑，让 AI 输出前检查证据、不确定点和格式。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-26"><span><strong>Day 26：</strong>画出 AI 交互状态：输入前、生成中、输出后、失败、反馈。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-27"><span><strong>Day 27：</strong>为一个 AI 功能设计信任机制：引用、来源、用户反馈、人工确认。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-28"><span><strong>Day 28：</strong>整理 Prompt 模板库 v1，并附带失败案例。</span></label>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>本模块应进入作品集的内容</h2>
+          <div class="artifact-list">
+            <div><strong>产品级 Prompt</strong><br>展示你能把业务规则转成模型指令。</div>
+            <div><strong>Prompt 测试集</strong><br>展示你不是只靠感觉调 Prompt。</div>
+            <div><strong>失败案例记录</strong><br>展示你知道 AI 会在哪些地方失控。</div>
+            <div><strong>AI UX 状态图</strong><br>展示你能设计用户信任和纠错机制。</div>
+          </div>
+          <div class="note-box">
+            <label for="note-m3"><strong>我的 Prompt 与 AI UX 记录</strong></label>
+            <textarea id="note-m3" data-note="module-03" placeholder="记录 Prompt、测试样本、失败问题和交互设计。"></textarea>
+          </div>
+          <p><a class="button secondary" href="module-02.html">上一模块</a> <a class="button" href="module-04.html">进入下一模块</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><p>模块 3 的目标是把 Prompt 从个人技巧升级为可测试、可迭代的产品资产。</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

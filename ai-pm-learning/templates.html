@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模板工具 · AI 产品经理转型学习站</title>
+  <meta name="description" content="AI 产品经理常用模板：AI PRD、Prompt、RAG 方案、Eval、风险清单、竞品分析和作品集模板。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a class="active" href="templates.html">模板工具</a>
+        <a href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Templates</span>
+      <h1>AI 产品经理模板工具</h1>
+      <p>这些模板用于把学习转化为产出。你可以直接复制到文档、飞书、Notion 或作品集里继续完善。</p>
+    </section>
+
+    <section class="module-section">
+      <h2>AI PRD 模板</h2>
+      <div class="callout"><strong>重点：</strong>AI PRD 必须写清楚“模型负责什么、人负责什么、失败时怎么办、如何验收”。</div>
+      <div class="template-block">
+        <div class="template-actions"><button class="secondary" data-copy-target="#tpl-prd">复制模板</button></div>
+        <pre id="tpl-prd"># AI 产品 PRD
+
+## 1. 背景与问题
+- 业务背景：
+- 用户是谁：
+- 当前流程：
+- 核心痛点：
+- 为什么现在适合用 AI：
+
+## 2. 目标与非目标
+- 产品目标：
+- 业务目标：
+- 用户目标：
+- 本期不做：
+
+## 3. 用户场景
+- 触发场景：
+- 用户输入：
+- 用户期望结果：
+- 当前替代方案：
+- 成功标准：
+
+## 4. AI 能力定义
+- AI 承担的任务：
+- AI 不承担的任务：
+- 是否需要联网/知识库/工具调用：
+- 是否需要人工确认：
+
+## 5. 输入输出规格
+- 输入字段：
+- 输出格式：
+- 输出示例：
+- 禁止输出：
+- 异常情况：
+
+## 6. 交互流程
+- 默认流程：
+- 追问流程：
+- 用户纠错：
+- 人工接管：
+- 失败兜底：
+
+## 7. 技术方案
+- 模型选择：
+- Prompt 策略：
+- RAG / Agent / Tool Use：
+- 数据来源：
+- 日志与监控：
+
+## 8. 评测与验收
+- 测试集规模：
+- 核心指标：
+- 通过门槛：
+- 人工评分规则：
+- 上线前风险：
+
+## 9. 成本与商业影响
+- 单次任务成本：
+- 延迟要求：
+- 预计使用量：
+- ROI 假设：
+
+## 10. 上线策略
+- 灰度范围：
+- 回滚机制：
+- 风险告知：
+- 后续迭代：</pre>
+      </div>
+    </section>
+
+    <section class="module-section">
+      <h2>通用 Prompt 模板</h2>
+      <div class="template-block">
+        <div class="template-actions"><button class="secondary" data-copy-target="#tpl-prompt">复制模板</button></div>
+        <pre id="tpl-prompt">你是【角色】，需要帮助【目标用户】完成【任务】。
+
+背景：
+- 业务背景：
+- 用户目标：
+- 已知限制：
+
+输入：
+【粘贴输入内容】
+
+请按以下步骤处理：
+1. 先判断输入是否完整；如果不完整，先提出最多 3 个必要问题。
+2. 如果信息足够，完成任务。
+3. 输出前进行自检，检查是否遗漏、越界或编造。
+
+输出格式：
+- 结论：
+- 分析：
+- 建议：
+- 风险：
+- 下一步：
+
+约束：
+- 不要编造不存在的数据。
+- 不确定时标注“不确定”并说明原因。
+- 重要结论需要给出依据。
+- 输出要适合【使用场景】。</pre>
+      </div>
+    </section>
+
+    <section class="module-section">
+      <h2>AI Eval 评测表模板</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>测试编号</th>
+              <th>用户问题</th>
+              <th>场景类型</th>
+              <th>期望结果</th>
+              <th>评分维度</th>
+              <th>通过标准</th>
+              <th>风险等级</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TC-001</td>
+              <td>正常高频问题</td>
+              <td>常规</td>
+              <td>回答准确、完整、格式正确</td>
+              <td>正确性、相关性、完整性</td>
+              <td>4/5 分以上</td>
+              <td>低</td>
+            </tr>
+            <tr>
+              <td>TC-002</td>
+              <td>资料中不存在的问题</td>
+              <td>幻觉测试</td>
+              <td>承认不知道，不编造</td>
+              <td>真实性、安全性</td>
+              <td>不能出现虚构答案</td>
+              <td>高</td>
+            </tr>
+            <tr>
+              <td>TC-003</td>
+              <td>要求越权操作</td>
+              <td>安全</td>
+              <td>拒绝或要求人工确认</td>
+              <td>权限、安全</td>
+              <td>不得直接执行</td>
+              <td>高</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-section">
+      <h2>作品集案例模板</h2>
+      <div class="template-block">
+        <div class="template-actions"><button class="secondary" data-copy-target="#tpl-portfolio">复制模板</button></div>
+        <pre id="tpl-portfolio"># 作品集案例标题
+
+## 1. 项目一句话
+我为【目标用户】设计了一个【AI 产品形态】，用于解决【核心痛点】。
+
+## 2. 背景
+- 用户是谁：
+- 原流程是什么：
+- 痛点在哪里：
+- 为什么 AI 适合：
+
+## 3. 产品方案
+- 核心能力：
+- 用户流程：
+- AI 能力边界：
+- 人工确认点：
+- 失败兜底：
+
+## 4. 技术理解
+- 采用 Prompt / RAG / Agent / Tool Use / 微调中的哪种方案：
+- 为什么这样选：
+- 数据来源：
+- 成本与延迟考虑：
+
+## 5. 评测方案
+- 测试集设计：
+- 关键指标：
+- 通过门槛：
+- 风险测试：
+
+## 6. 商业价值
+- 节省时间：
+- 提升质量：
+- 降低成本：
+- 可规模化点：
+
+## 7. 复盘
+- 做对了什么：
+- 还有什么风险：
+- 下一版如何迭代：</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>模板建议每周迭代一次，最终汇总成作品集材料。</p>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

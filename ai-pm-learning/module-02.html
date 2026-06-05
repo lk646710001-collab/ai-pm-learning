@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块 2：AI 产品范式 · AI 产品经理转型学习站</title>
+  <meta name="description" content="深入学习 Copilot、Chatbot、RAG、Agent、AI 工作流等 AI 产品形态，并通过案例和实操掌握场景筛选。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a class="active" href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板工具</a>
+        <a href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Module 2</span>
+      <h1>AI 产品范式：从功能设计转向能力设计</h1>
+      <p>传统产品经理常设计页面、流程、权限和规则；AI 产品经理还要设计“能力如何被使用、被约束、被评测、被信任”。这一模块会帮你判断一个场景是否值得 AI 化，以及该用哪种产品形态。</p>
+    </section>
+
+    <div class="module-layout">
+      <aside class="side-toc">
+        <a href="module-00.html">0. 转型定位</a>
+        <a href="module-01.html">1. AI 基础认知</a>
+        <a href="module-02.html">2. AI 产品范式</a>
+        <a href="module-03.html">3. Prompt 与 AI UX</a>
+        <a href="module-04.html">4. AI 技术架构</a>
+        <a href="module-05.html">5. AI PRD</a>
+        <a href="module-06.html">6. 评测与安全</a>
+        <a href="module-07.html">7. 商业化与战略</a>
+        <a href="module-08.html">8. 作品集</a>
+      </aside>
+
+      <div>
+        <section class="module-section">
+          <h2>1. AI 产品经理到底设计什么</h2>
+          <p>AI 产品不是“加一个聊天框”。聊天框只是入口，真正重要的是背后的任务、知识、工具、流程和风险控制。你可以把 AI 产品拆成五层：</p>
+          <div class="step-grid">
+            <div class="step"><strong>用户任务层</strong>用户真正想完成什么，例如“把客户投诉归因并给出处理建议”，而不是“和 AI 聊天”。</div>
+            <div class="step"><strong>AI 能力层</strong>AI 负责理解、生成、归纳、检索、分类、规划、调用工具中的哪一部分。</div>
+            <div class="step"><strong>上下文层</strong>AI 需要哪些信息才能工作，例如用户输入、历史记录、业务规则、知识库、权限、目标。</div>
+            <div class="step"><strong>控制层</strong>如何避免 AI 乱答、乱调工具、乱执行，包括提示词、结构化输出、评测、权限、人审。</div>
+            <div class="step"><strong>反馈层</strong>用户如何采纳、修改、拒绝、评分，系统如何把反馈变成后续优化依据。</div>
+          </div>
+          <div class="callout"><strong>重点：</strong>AI PM 的核心不是证明 AI 能做什么，而是定义 AI 在业务流程里应该做什么、不应该做什么、失败时如何收场。</div>
+        </section>
+
+        <section class="module-section">
+          <h2>2. 传统产品与 AI 产品的关键差异</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>传统产品</th>
+                  <th>AI 产品</th>
+                  <th>你需要新增的能力</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>系统性质</td>
+                  <td>确定性为主，规则清晰。</td>
+                  <td>概率性为主，输出可能波动。</td>
+                  <td>设计评测集、容忍区间、兜底策略。</td>
+                </tr>
+                <tr>
+                  <td>需求表达</td>
+                  <td>描述功能、页面、字段、状态。</td>
+                  <td>描述 AI 能力、输入输出、边界、质量标准。</td>
+                  <td>把业务目标翻译成模型任务。</td>
+                </tr>
+                <tr>
+                  <td>验收方式</td>
+                  <td>测试用例通过即可。</td>
+                  <td>要看大量样本上的质量表现。</td>
+                  <td>定义准确率、采纳率、幻觉率、人工干预率。</td>
+                </tr>
+                <tr>
+                  <td>上线风险</td>
+                  <td>主要是功能异常和流程错误。</td>
+                  <td>还包括幻觉、越权、偏见、隐私、错误自动化。</td>
+                  <td>做风险分级、灰度、人审和回滚。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>3. 六类常见 AI 产品形态</h2>
+          <div class="grid cols-2">
+            <article class="card">
+              <h3>Copilot：嵌入式助手</h3>
+              <p>AI 嵌在用户已有工具和流程里，例如写文档、做表格、分析工单、生成运营文案。它不替用户完成全部工作，而是降低认知负担。</p>
+              <p><strong>适合：</strong>用户任务明确、需要创作/分析/总结，且用户有能力判断结果好坏。</p>
+              <span class="badge logic">人主导，AI 辅助</span>
+            </article>
+            <article class="card">
+              <h3>Chatbot：对话式入口</h3>
+              <p>通过自然语言完成咨询、问答、查询、引导。它适合降低入口复杂度，但不适合承载所有复杂操作。</p>
+              <p><strong>适合：</strong>问题类型分散、用户不知道去哪里找、需要低门槛入口。</p>
+              <span class="badge logic">自然语言入口</span>
+            </article>
+            <article class="card">
+              <h3>RAG 知识助手</h3>
+              <p>连接企业知识库、产品文档、政策、客服 FAQ，通过检索增强回答，并展示引用来源。</p>
+              <p><strong>适合：</strong>知识更新快、答案必须基于资料、需要降低幻觉。</p>
+              <span class="badge logic">知识增强</span>
+            </article>
+            <article class="card">
+              <h3>Agent：任务执行型智能体</h3>
+              <p>AI 能拆解任务、规划步骤、调用工具、检查结果。不是“更聪明的聊天机器人”，而是连接工具的任务系统。</p>
+              <p><strong>适合：</strong>流程明确、工具明确、可分步确认、错误可恢复。</p>
+              <span class="badge logic">规划与执行</span>
+            </article>
+            <article class="card">
+              <h3>AI 工作流</h3>
+              <p>把 AI 固定在业务流程节点里，例如客服质检、销售线索打分、招聘简历初筛、合同风险提示。</p>
+              <p><strong>适合：</strong>规则半结构化、重复度高、输出可复核。</p>
+              <span class="badge logic">流程自动化</span>
+            </article>
+            <article class="card">
+              <h3>智能搜索/推荐</h3>
+              <p>通过语义理解改善搜索、匹配和推荐，例如知识检索、职位匹配、商品找同款、内容发现。</p>
+              <p><strong>适合：</strong>关键词表达不稳定、用户意图比字面词更重要。</p>
+              <span class="badge logic">语义匹配</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>4. 示例：同一个“竞品分析”需求可以做成几种 AI 产品</h2>
+          <div class="example-box">
+            <h3>原始需求</h3>
+            <p>产品经理每周要看竞品更新，整理新功能、判断影响、给出我们是否跟进的建议。</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>产品形态</th>
+                  <th>可能方案</th>
+                  <th>优点</th>
+                  <th>风险</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Copilot</td>
+                  <td>在文档里粘贴竞品信息，让 AI 生成分析框架。</td>
+                  <td>上线快，用户可判断输出。</td>
+                  <td>信息来源依赖用户输入，自动化程度低。</td>
+                </tr>
+                <tr>
+                  <td>RAG 知识助手</td>
+                  <td>把历史竞品报告、产品定位、用户画像放入知识库，让 AI 基于内部资料分析。</td>
+                  <td>能结合公司背景，输出更贴近业务。</td>
+                  <td>知识库质量和更新频率决定效果。</td>
+                </tr>
+                <tr>
+                  <td>Agent</td>
+                  <td>Agent 定期抓取指定来源、提取变化、聚类、生成周报、提醒负责人确认。</td>
+                  <td>自动化程度高，适合固定流程。</td>
+                  <td>来源可靠性、抓取失败、误判影响都要处理。</td>
+                </tr>
+                <tr>
+                  <td>AI 工作流</td>
+                  <td>把竞品更新输入到固定流程：抓取、去重、分类、影响评估、待办生成。</td>
+                  <td>稳定、可监控、便于团队协同。</td>
+                  <td>灵活性不如 Agent，需要预设流程。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>判断方法：</strong>如果只是辅助写分析，用 Copilot；如果要结合内部资料，用 RAG；如果要自动完成多步骤收集和整理，用 Agent 或工作流。</div>
+        </section>
+
+        <section class="module-section">
+          <h2>5. AI 场景筛选方法：6 维评分</h2>
+          <p>把你想到的 AI 场景放进下面 6 个维度里，每项 1-5 分。总分高不代表一定做，风险高的场景要先降级为辅助功能。</p>
+          <div class="rubric">
+            <span><strong>价值</strong><br>节省时间、提升质量、创造收入。</span>
+            <span><strong>频次</strong><br>是否高频出现，是否能形成习惯。</span>
+            <span><strong>数据</strong><br>是否有足够输入、知识和反馈。</span>
+            <span><strong>可评测</strong><br>好坏是否能被稳定判断。</span>
+            <span><strong>风险</strong><br>错误代价是否可控。</span>
+          </div>
+          <div class="deep-dive">
+            <h3>评分解释</h3>
+            <ul>
+              <li><strong>高价值 + 高频 + 可评测：</strong>优先进入 MVP，例如客服摘要、工单分类、知识问答。</li>
+              <li><strong>高价值 + 高风险：</strong>先做辅助，不做自动决策，例如合同风险提示、医疗问答。</li>
+              <li><strong>低频 + 高复杂：</strong>谨慎做，除非客单价很高或战略价值很强。</li>
+              <li><strong>数据不足：</strong>先做数据采集、反馈闭环或人工半自动工具。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>6. 实操：把一个真实流程 AI 化</h2>
+          <div class="practice-box">
+            <h3>练习目标</h3>
+            <p>选一个你熟悉的流程，例如需求收集、用户反馈分析、竞品监控、客服工单处理、运营活动复盘。按以下步骤改造成 AI 产品方案。</p>
+          </div>
+          <div class="step-grid">
+            <div class="step"><strong>画出现有流程</strong>列出用户从开始到完成任务的每一步，标出耗时、重复、容易出错的环节。</div>
+            <div class="step"><strong>标记 AI 可介入点</strong>判断每一步属于理解、分类、生成、检索、预测、执行还是决策。</div>
+            <div class="step"><strong>定义人机边界</strong>AI 做草稿、建议、摘要或自动执行？哪些动作必须人确认？</div>
+            <div class="step"><strong>选择产品形态</strong>是 Copilot、RAG、Agent、工作流，还是组合？写出理由。</div>
+            <div class="step"><strong>定义验收指标</strong>例如节省时间、采纳率、准确率、人工修改率、错误率、单次成本。</div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>7 天学习任务</h2>
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" data-task="day-15"><span><strong>Day 15：</strong>写出传统产品和 AI 产品的 5 个差异，并说明这些差异如何改变 PRD。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-16"><span><strong>Day 16：</strong>拆解一个 Copilot 产品，画出它嵌入的原工作流。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-17"><span><strong>Day 17：</strong>拆解一个 Chatbot 或知识助手，重点观察引用、追问、拒答和反馈机制。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-18"><span><strong>Day 18：</strong>拆解一个 Agent 场景，写出任务目标、步骤、工具、权限和人工确认点。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-19"><span><strong>Day 19：</strong>选择一个业务流程，按“现状流程 - AI 介入点 - 人机边界”重画流程。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-20"><span><strong>Day 20：</strong>用 6 维评分法评估 5 个 AI 场景，选出最值得做的 2 个。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-21"><span><strong>Day 21：</strong>确定 3 个作品集候选，并为每个候选写一句话定位。</span></label>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>本模块应进入作品集的内容</h2>
+          <div class="artifact-list">
+            <div><strong>AI 场景评分矩阵</strong><br>展示你不是盲目追 AI，而是有判断标准。</div>
+            <div><strong>人机协同流程图</strong><br>展示你能定义 AI、人、系统分别做什么。</div>
+            <div><strong>产品形态选择说明</strong><br>解释为什么选 RAG、Agent、Copilot 或工作流。</div>
+            <div><strong>风险初判</strong><br>说明哪些风险会影响 MVP 范围和上线策略。</div>
+          </div>
+          <div class="note-box">
+            <label for="note-m2"><strong>我的 AI 产品机会记录</strong></label>
+            <textarea id="note-m2" data-note="module-02" placeholder="记录你的候选场景、评分、人机边界和产品形态选择。"></textarea>
+          </div>
+          <p><a class="button secondary" href="module-01.html">上一模块</a> <a class="button" href="module-03.html">进入下一模块</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><p>模块 2 的目标是让你能判断：这个场景是否值得 AI 化，以及应该做成哪类 AI 产品。</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

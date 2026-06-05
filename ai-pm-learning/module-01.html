@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块 1：AI 基础认知 · AI 产品经理转型学习站</title>
+  <meta name="description" content="AI 产品经理需要掌握的 AI、机器学习、大模型、Token、上下文、训练、模型生态和能力边界。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a class="active" href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板工具</a>
+        <a href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Module 1</span>
+      <h1>AI 基础认知</h1>
+      <p>这一模块帮你建立 AI 产品经理的底层语言。你不需要会训练模型，但必须能理解模型能力、限制和产品影响。</p>
+    </section>
+
+    <div class="module-layout">
+      <aside class="side-toc">
+        <a href="module-00.html">0. 转型定位</a>
+        <a href="module-01.html">1. AI 基础认知</a>
+        <a href="module-02.html">2. AI 产品范式</a>
+        <a href="module-03.html">3. Prompt 与 AI UX</a>
+        <a href="module-04.html">4. AI 技术架构</a>
+        <a href="module-05.html">5. AI PRD</a>
+        <a href="module-06.html">6. 评测与安全</a>
+        <a href="module-07.html">7. 商业化与战略</a>
+        <a href="module-08.html">8. 作品集</a>
+      </aside>
+
+      <div>
+        <section class="module-section">
+          <h2>必须理解的概念</h2>
+          <div class="key-list">
+            <div class="key-point">
+              <strong>AI / ML / DL / GenAI</strong>
+              <span>AI 是大概念，机器学习是让系统从数据中学习，深度学习是机器学习的重要方法，生成式 AI 是能生成文本、图片、代码、音频等内容的 AI。</span>
+            </div>
+            <div class="key-point">
+              <strong>大模型不是数据库</strong>
+              <span>大模型基于概率生成结果，不保证事实正确。产品上必须通过知识库、引用、评测和人审降低风险。</span>
+            </div>
+            <div class="key-point">
+              <strong>Token 决定成本和上下文</strong>
+              <span>模型按 Token 处理输入输出。输入越长、输出越长，成本和延迟越高。</span>
+            </div>
+            <div class="key-point">
+              <strong>上下文窗口不是长期记忆</strong>
+              <span>模型只能看到当前上下文里的内容。超出窗口的信息会丢失或被压缩，影响长任务稳定性。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>大模型如何影响产品设计</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>技术概念</th>
+                  <th>产品经理要知道什么</th>
+                  <th>产品影响</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Temperature</td>
+                  <td>控制输出随机性。低温更稳定，高温更发散。</td>
+                  <td>客服、合同、数据分析宜低温；创意写作、头脑风暴可适当升高。</td>
+                </tr>
+                <tr>
+                  <td>Context Window</td>
+                  <td>模型一次能处理的信息长度有限。</td>
+                  <td>长文档分析要做切分、摘要或 RAG；多轮会话要管理历史。</td>
+                </tr>
+                <tr>
+                  <td>Embedding</td>
+                  <td>把文本转换成向量，用于相似度检索。</td>
+                  <td>知识库问答、语义搜索、推荐、去重、聚类都可能用到。</td>
+                </tr>
+                <tr>
+                  <td>Fine-tuning</td>
+                  <td>用数据调整模型风格或特定任务表现。</td>
+                  <td>不是所有问题都要微调。知识更新通常优先考虑 RAG。</td>
+                </tr>
+                <tr>
+                  <td>Hallucination</td>
+                  <td>模型可能生成看似合理但错误的内容。</td>
+                  <td>必须设计引用、免责声明、拒答、评测、人工审核。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>模型生态与选择</h2>
+          <p>AI PM 不需要背模型参数，但要能根据场景选择方案。模型选择通常看六个因素：<strong>能力、成本、延迟、稳定性、数据安全、生态集成</strong>。</p>
+          <ul>
+            <li><strong>闭源模型：</strong>通常能力强、接入快、生态完善，适合快速验证和商业产品，但成本、数据策略和供应商依赖要评估。</li>
+            <li><strong>开源模型：</strong>可私有化、可控性强、成本结构不同，适合数据敏感、定制化或大规模调用场景，但需要工程和运维能力。</li>
+            <li><strong>小模型：</strong>适合分类、抽取、简单摘要、低延迟或端侧场景，不要把所有任务都交给最大模型。</li>
+            <li><strong>多模态模型：</strong>能处理图片、文档截图、音频、视频等，适合质检、教育、设计、客服、医疗辅助、工业巡检等场景。</li>
+          </ul>
+          <div class="callout"><strong>重点：</strong>模型能力提升很快，具体排名会变，但选择维度相对稳定。你要学习的是判断框架，而不是追逐榜单。</div>
+        </section>
+
+        <section class="module-section">
+          <h2>AI 能力边界</h2>
+          <p>真正成熟的 AI PM 会主动说明 AI 不适合做什么。以下场景需要格外谨慎：</p>
+          <ul>
+            <li>需要 100% 正确且错误代价极高的决策，例如医疗诊断、金融交易、法律结论。</li>
+            <li>缺少可验证依据的事实回答，例如内部数据不足、知识库过期、来源不明。</li>
+            <li>高权限自动执行动作，例如转账、删除数据、发送合同、修改配置。</li>
+            <li>长链路多步骤任务，且中间结果无法被及时检查。</li>
+            <li>用户无法判断输出好坏的专业场景。</li>
+          </ul>
+          <p>这并不意味着不能做，而是要通过<strong>人审、引用、权限、分阶段确认、评测、日志</strong>把风险纳入产品设计。</p>
+        </section>
+
+        <section class="module-section">
+          <h2>11 天学习任务</h2>
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" data-task="day-4"><span><strong>Day 4：</strong>画出 AI、机器学习、深度学习、生成式 AI 的关系图。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-5"><span><strong>Day 5：</strong>解释 Token、上下文窗口、Temperature，并各写 2 个产品影响。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-6"><span><strong>Day 6：</strong>用自己的话解释预训练、指令微调、对齐、推理。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-7"><span><strong>Day 7：</strong>复盘第一周，完成 10 张 AI 概念卡。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-8"><span><strong>Day 8：</strong>完成闭源模型、开源模型、小模型、多模态模型对比。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-9"><span><strong>Day 9：</strong>列出 5 个多模态产品场景，并说明为什么需要多模态。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-10"><span><strong>Day 10：</strong>整理模型能力边界清单。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-11"><span><strong>Day 11：</strong>收集 5 个幻觉案例，分析产品层面如何降低风险。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-12"><span><strong>Day 12：</strong>制作模型选择评分表。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-13"><span><strong>Day 13：</strong>用同一个任务横评 3 个模型或 3 个 AI 产品。</span></label>
+            <label class="check-item"><input type="checkbox" data-task="day-14"><span><strong>Day 14：</strong>完成“AI 能做/不能做/适合做/不适合做”判断表。</span></label>
+          </div>
+        </section>
+
+        <section class="module-section">
+          <h2>练习：模型横评</h2>
+          <p>选择一个产品经理常见任务，例如“根据用户反馈生成需求洞察”或“分析一个竞品功能”。用 3 个模型或 AI 产品分别完成，记录以下维度：</p>
+          <ul>
+            <li>是否理解任务。</li>
+            <li>输出是否结构化。</li>
+            <li>是否出现事实错误或编造。</li>
+            <li>是否能追问缺失信息。</li>
+            <li>结果是否可直接进入工作流。</li>
+            <li>响应速度和使用成本是否可接受。</li>
+          </ul>
+          <div class="note-box">
+            <label for="note-m1"><strong>我的模型横评记录</strong></label>
+            <textarea id="note-m1" data-note="module-01" placeholder="记录模型、任务、输出差异和你的产品判断。"></textarea>
+          </div>
+          <p><a class="button secondary" href="module-00.html">上一模块</a> <a class="button" href="module-02.html">进入下一模块</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><p>模块 1 的目标是建立 AI 产品语言，而不是钻入算法细节。</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

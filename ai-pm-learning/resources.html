@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参考资料 · AI 产品经理转型学习站</title>
+  <meta name="description" content="AI 产品经理学习参考资料，包含大模型、Prompt、RAG、Agent、评测、安全、人机交互和 AI 风险管理资料。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI 产品经理转型学习站</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="index.html">学习首页</a>
+        <a href="path.html">12 周路径</a>
+        <a href="module-00.html">学习模块</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板工具</a>
+        <a class="active" href="resources.html">参考资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-title">
+      <span class="eyebrow">Resources</span>
+      <h1>参考资料与阅读顺序</h1>
+      <p>优先看官方文档和方法论，不要一开始陷入碎片化文章。你需要建立可复用判断力，而不是记住某个工具的一时用法。</p>
+    </section>
+
+    <section class="grid cols-2">
+      <article class="card">
+        <h3>AI 基础</h3>
+        <ul>
+          <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer">Google Machine Learning Crash Course</a></li>
+          <li><a href="https://www.deeplearning.ai/courses/ai-for-everyone/" target="_blank" rel="noreferrer">DeepLearning.AI · AI For Everyone</a></li>
+          <li><a href="https://cloud.google.com/learn/training/machinelearning-ai" target="_blank" rel="noreferrer">Google Cloud AI Learning</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Prompt 与模型使用</h3>
+        <ul>
+          <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noreferrer">OpenAI Prompt Engineering</a></li>
+          <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noreferrer">Anthropic Prompt Engineering</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noreferrer">Google Gemini Prompting Strategies</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>RAG / Agent / Tool Use</h3>
+        <ul>
+          <li><a href="https://platform.openai.com/docs/guides/retrieval" target="_blank" rel="noreferrer">OpenAI Retrieval</a></li>
+          <li><a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noreferrer">OpenAI Function Calling</a></li>
+          <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank" rel="noreferrer">Anthropic Tool Use</a></li>
+          <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/mcp" target="_blank" rel="noreferrer">Anthropic MCP</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>评测与安全</h3>
+        <ul>
+          <li><a href="https://platform.openai.com/docs/guides/evals" target="_blank" rel="noreferrer">OpenAI Evals</a></li>
+          <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noreferrer">NIST AI Risk Management Framework</a></li>
+          <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noreferrer">OWASP Top 10 for LLM Applications</a></li>
+          <li><a href="https://www.microsoft.com/en-us/ai/responsible-ai" target="_blank" rel="noreferrer">Microsoft Responsible AI</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>AI UX / 人机协同</h3>
+        <ul>
+          <li><a href="https://pair.withgoogle.com/" target="_blank" rel="noreferrer">Google People + AI Guidebook</a></li>
+          <li><a href="https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/" target="_blank" rel="noreferrer">Microsoft Guidelines for Human-AI Interaction</a></li>
+          <li><a href="https://www.ibm.com/design/ai/" target="_blank" rel="noreferrer">IBM Design for AI</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>产品经理课程参考</h3>
+        <ul>
+          <li><a href="https://www.deeplearning.ai/courses/ai-product-management/" target="_blank" rel="noreferrer">DeepLearning.AI · AI Product Management</a></li>
+          <li><a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noreferrer">IBM AI Product Manager Professional Certificate</a></li>
+          <li><a href="https://www.coursera.org/learn/generative-ai-for-product-managers" target="_blank" rel="noreferrer">Generative AI for Product Managers</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="module-section" style="margin-top: 24px;">
+      <h2>推荐阅读顺序</h2>
+      <ol>
+        <li>先读 Google Machine Learning Crash Course 的基础概念部分，建立 AI、ML、模型、训练、评估的底层词汇。</li>
+        <li>再读 OpenAI / Anthropic / Gemini 的 Prompt 文档，用实际任务练习结构化提示。</li>
+        <li>学习 Retrieval、Function Calling、Tool Use，把 AI 产品从“聊天”推进到“连接知识和工具”。</li>
+        <li>学习 Evals、NIST、OWASP，把注意力转向上线前质量、安全和风险。</li>
+        <li>最后阅读 AI UX 指南，完善用户信任、人工确认、反馈闭环和异常兜底。</li>
+      </ol>
+      <div class="callout"><strong>重点：</strong>资料不是越多越好。每读一份资料，都要转化为一个产品判断、一个模板字段或一个作品集设计点。</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>外部链接会在新窗口打开。上传 FTP 时不需要额外配置。</p>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
